@@ -1,0 +1,18 @@
+spring:
+  cloud:
+    function:
+      definition: processBalance
+    stream:
+      bindings:
+        processBalance-in-0:
+          destination: balance.in
+        processBalance-out-0:
+          destination: balance.processed
+      kafka:
+        binder:
+          brokers: localhost:9092
+#      rabbit:
+#        binder:
+#          addresses: localhost:5672
+#          username: guest
+#          password: guest
